@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@fontsource/noto-sans-coptic";
+
+@theme {
+  --font-arabic: "Tahoma", "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-coptic: "Noto Sans Coptic", "Antinoou", "New Athena Unicode", serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-arabic);
+}
+
+.coptic {
+  font-family: var(--font-coptic);
+}
