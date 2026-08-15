@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { VocabWord } from "../data/vocabTypes";
+import { SpeakButton } from "./SpeakButton";
 
 export function VocabCard({
   word,
@@ -29,7 +30,10 @@ export function VocabCard({
         ) : (
           <div className="flex w-full flex-col items-center gap-2">
             <span className="text-xl font-semibold text-stone-800">{word.meaningArabic}</span>
-            <span className="text-sm text-stone-500">{word.transliteration}</span>
+            <span className="flex items-center gap-1.5">
+              <span className="text-sm text-stone-500">{word.transliteration}</span>
+              <SpeakButton text={word.transliteration} />
+            </span>
             {word.confidence === "cross-checked" && (
               <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] text-amber-700">
                 نطق مُراجَع تقاطعيًا، مش موثّق مباشرة بحيري في CDO

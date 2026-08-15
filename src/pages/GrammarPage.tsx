@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { grammarOrdered } from "../data/grammar";
 import { getSource } from "../data/sources";
+import { SpeakButton } from "../components/SpeakButton";
+import { SpeechDisclaimer } from "../components/SpeechDisclaimer";
 
 export function GrammarPage() {
   const [lessonId, setLessonId] = useState(grammarOrdered[0]?.id);
@@ -11,6 +13,7 @@ export function GrammarPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-8">
       <h1 className="text-2xl font-bold text-stone-800">القواعد</h1>
+      <SpeechDisclaimer />
 
       <div className="flex flex-wrap gap-2">
         {grammarOrdered.map((l) => (
@@ -42,7 +45,12 @@ export function GrammarPage() {
                     <tr key={j} className={j % 2 === 0 ? "bg-stone-50" : "bg-white"}>
                       <td className="px-4 py-2 text-stone-500">{item.labelArabic}</td>
                       <td className="coptic px-4 py-2 text-lg text-stone-800">{item.coptic}</td>
-                      <td className="px-4 py-2 font-mono text-xs text-stone-400">{item.transliteration}</td>
+                      <td className="px-4 py-2 font-mono text-xs text-stone-400">
+                        <span className="flex items-center gap-1">
+                          {item.transliteration}
+                          <SpeakButton text={item.transliteration} />
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -63,7 +71,10 @@ export function GrammarPage() {
             <div key={i} className="rounded-xl border border-stone-200 px-4 py-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="coptic text-xl text-stone-800">{ex.coptic}</span>
-                <span className="font-mono text-xs text-stone-400">{ex.transliteration}</span>
+                <span className="flex items-center gap-1.5 font-mono text-xs text-stone-400">
+                  {ex.transliteration}
+                  <SpeakButton text={ex.transliteration} />
+                </span>
               </div>
               <p className="mt-1 text-stone-600">{ex.meaningArabic}</p>
               {ex.noteArabic && <p className="mt-1 text-xs text-stone-400">{ex.noteArabic}</p>}

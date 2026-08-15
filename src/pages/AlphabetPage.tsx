@@ -5,6 +5,7 @@ import type { Dialect } from "../data/types";
 import { DialectToggle } from "../components/DialectToggle";
 import { LetterCard } from "../components/LetterCard";
 import { useAlphabetProgress } from "../hooks/useAlphabetProgress";
+import { SpeechDisclaimer } from "../components/SpeechDisclaimer";
 import { AlphabetQuiz } from "./AlphabetQuiz";
 
 export function AlphabetPage() {
@@ -53,6 +54,7 @@ export function AlphabetPage() {
       <p className="-mt-3 text-xs text-stone-400">
         اختيار اللهجة بيحدّد أي الحروف متاحة في شبكة التنقل تحت — بطاقة النطق دايمًا بتوريك كل التقاليد الصوتية التلاتة
       </p>
+      <SpeechDisclaimer />
 
       {mode === "learn" ? (
         <>

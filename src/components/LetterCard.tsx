@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { CopticLetter, PronunciationTradition } from "../data/types";
+import { SpeakButton } from "./SpeakButton";
 
 const TRADITION_LABELS: Record<PronunciationTradition, string> = {
   modernBohairic: "بحيري حديث (كنسي)",
@@ -37,7 +38,10 @@ export function LetterCard({
         ) : (
           <div className="flex w-full flex-col items-center gap-2 text-center">
             <span className="text-lg font-semibold text-stone-800">{letter.nameArabic}</span>
-            <span className="coptic text-sm text-stone-500">{letter.nameCoptic}</span>
+            <span className="flex items-center gap-1.5">
+              <span className="coptic text-sm text-stone-500">{letter.nameCoptic}</span>
+              <SpeakButton text={letter.nameCoptic} />
+            </span>
 
             <div className="mt-2 w-full space-y-1.5 text-sm">
               {TRADITION_ORDER.map((tradition) => {

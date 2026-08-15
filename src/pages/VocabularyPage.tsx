@@ -4,6 +4,7 @@ import { vocabulary } from "../data/vocabulary";
 import { categoryLabels, type VocabCategory } from "../data/vocabTypes";
 import { VocabCard } from "../components/VocabCard";
 import { useVocabProgress } from "../hooks/useVocabProgress";
+import { SpeechDisclaimer } from "../components/SpeechDisclaimer";
 import { VocabularyQuiz } from "./VocabularyQuiz";
 
 const CATEGORY_ORDER: VocabCategory[] = ["greetings", "numbers", "pronouns", "nouns", "adjectives", "verbs"];
@@ -35,6 +36,7 @@ export function VocabularyPage() {
       </div>
 
       <h1 className="text-2xl font-bold text-stone-800">المفردات الأساسية</h1>
+      <SpeechDisclaimer />
 
       <div className="inline-flex rounded-full border border-stone-300 bg-white p-1 text-sm">
         <button
